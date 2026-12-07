@@ -1,0 +1,66 @@
+{
+  "@context": {
+    "sdl": "https://sdl.example.org/onto#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "label": "rdfs:label",
+    "comment": "rdfs:comment",
+    "layer": "sdl:layer",
+    "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" },
+    "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" },
+    "domain": { "@id": "rdfs:domain", "@type": "@id" },
+    "range": { "@id": "rdfs:range", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "sdl:QuantityValue", "@type": "owl:Class", "layer": "Core", "label": "값과 단위" },
+
+    { "@id": "sdl:Experiment", "@type": "owl:Class", "layer": "LabContext", "label": "실험", "comment": "한 번의 실행" },
+    { "@id": "sdl:Recipe", "@type": "owl:Class", "layer": "LabContext", "label": "레시피", "comment": "여러 실험이 함께 쓴다" },
+
+    { "@id": "sdl:Step", "@type": "owl:Class", "layer": "LabWorkflow", "label": "단계" },
+    { "@id": "sdl:Weighing", "@type": "owl:Class", "layer": "LabWorkflow", "label": "칭량", "subClassOf": "sdl:Step" },
+    { "@id": "sdl:Dispensing", "@type": "owl:Class", "layer": "LabWorkflow", "label": "분주", "subClassOf": "sdl:Step" },
+    { "@id": "sdl:Mixing", "@type": "owl:Class", "layer": "LabWorkflow", "label": "혼합", "subClassOf": "sdl:Step" },
+    { "@id": "sdl:HeatingStep", "@type": "owl:Class", "layer": "LabWorkflow", "label": "가열 단계", "subClassOf": "sdl:Step" },
+    { "@id": "sdl:Drying", "@type": "owl:Class", "layer": "LabWorkflow", "label": "건조", "subClassOf": "sdl:HeatingStep" },
+    { "@id": "sdl:Calcination", "@type": "owl:Class", "layer": "LabWorkflow", "label": "열처리(소성)", "subClassOf": "sdl:HeatingStep" },
+
+    { "@id": "sdl:Equipment", "@type": "owl:Class", "layer": "LabResource", "label": "장비", "comment": "일을 하는 것" },
+    { "@id": "sdl:Scale", "@type": "owl:Class", "layer": "LabResource", "label": "저울", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:LiquidDispenser", "@type": "owl:Class", "layer": "LabResource", "label": "용액 분주기", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:Mixer", "@type": "owl:Class", "layer": "LabResource", "label": "믹서", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:Oven", "@type": "owl:Class", "layer": "LabResource", "label": "건조 오븐", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:Furnace", "@type": "owl:Class", "layer": "LabResource", "label": "소성로", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:SurfaceAreaAnalyzer", "@type": "owl:Class", "layer": "LabResource", "label": "비표면적 분석기", "subClassOf": "sdl:Equipment" },
+    { "@id": "sdl:Fixture", "@type": "owl:Class", "layer": "LabResource", "label": "보조물", "comment": "담거나 받치는 것" },
+    { "@id": "sdl:Vial", "@type": "owl:Class", "layer": "LabResource", "label": "바이알", "subClassOf": "sdl:Fixture" },
+    { "@id": "sdl:Crucible", "@type": "owl:Class", "layer": "LabResource", "label": "도가니", "subClassOf": "sdl:Fixture" },
+
+    { "@id": "sdl:Material", "@type": "owl:Class", "layer": "LabMaterial", "label": "재료" },
+    { "@id": "sdl:RawMaterial", "@type": "owl:Class", "layer": "LabMaterial", "label": "원료", "subClassOf": "sdl:Material" },
+    { "@id": "sdl:Intermediate", "@type": "owl:Class", "layer": "LabMaterial", "label": "중간체", "subClassOf": "sdl:Material" },
+    { "@id": "sdl:Catalyst", "@type": "owl:Class", "layer": "LabMaterial", "label": "촉매(최종산물)", "subClassOf": "sdl:Material" },
+
+    { "@id": "sdl:Measurement", "@type": "owl:Class", "layer": "LabCharacterization", "label": "측정" },
+
+    { "@id": "sdl:hasRecipe", "@type": "owl:ObjectProperty", "label": "레시피", "domain": "sdl:Experiment", "range": "sdl:Recipe" },
+    { "@id": "sdl:hasStep", "@type": "owl:ObjectProperty", "label": "단계", "domain": "sdl:Experiment", "range": "sdl:Step" },
+    { "@id": "sdl:hasMeasurement", "@type": "owl:ObjectProperty", "label": "측정", "domain": "sdl:Experiment", "range": "sdl:Measurement" },
+    { "@id": "sdl:executedBy", "@type": "owl:ObjectProperty", "label": "수행 장비", "range": "sdl:Equipment" },
+    { "@id": "sdl:usesFixture", "@type": "owl:ObjectProperty", "label": "쓴 보조물", "domain": "sdl:Step", "range": "sdl:Fixture" },
+    { "@id": "sdl:consumes", "@type": "owl:ObjectProperty", "label": "투입", "domain": "sdl:Step", "range": "sdl:Material", "subPropertyOf": "prov:used" },
+    { "@id": "sdl:produces", "@type": "owl:ObjectProperty", "label": "산출", "domain": "sdl:Step", "range": "sdl:Material", "subPropertyOf": "prov:generated" },
+    { "@id": "sdl:measures", "@type": "owl:ObjectProperty", "label": "측정 대상", "domain": "sdl:Measurement", "range": "sdl:Material" },
+    { "@id": "sdl:temperature", "@type": "owl:ObjectProperty", "label": "온도", "range": "sdl:QuantityValue" },
+    { "@id": "sdl:duration", "@type": "owl:ObjectProperty", "label": "시간", "range": "sdl:QuantityValue" },
+    { "@id": "sdl:amount", "@type": "owl:ObjectProperty", "label": "양", "range": "sdl:QuantityValue" },
+    { "@id": "sdl:result", "@type": "owl:ObjectProperty", "label": "측정 결과", "domain": "sdl:Measurement", "range": "sdl:QuantityValue" },
+    { "@id": "sdl:hasUnit", "@type": "owl:ObjectProperty", "label": "단위(QUDT)", "domain": "sdl:QuantityValue" },
+    { "@id": "sdl:value", "@type": "owl:DatatypeProperty", "label": "값", "domain": "sdl:QuantityValue" },
+    { "@id": "sdl:stepOrder", "@type": "owl:DatatypeProperty", "label": "순서", "domain": "sdl:Step" },
+    { "@id": "sdl:date", "@type": "owl:DatatypeProperty", "label": "날짜", "domain": "sdl:Experiment" },
+    { "@id": "sdl:model", "@type": "owl:DatatypeProperty", "label": "모델명", "domain": "sdl:Equipment" },
+    { "@id": "sdl:measuredProperty", "@type": "owl:DatatypeProperty", "label": "측정 물성", "domain": "sdl:Measurement" }
+  ]
+}

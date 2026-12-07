@@ -1,0 +1,634 @@
+{
+  "@context": {
+    "sdl": "https://sdl.example.org/onto#",
+    "unit": "http://qudt.org/vocab/unit/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@vocab": "https://sdl.example.org/onto#",
+    "label": "rdfs:label",
+    "hasRecipe": {
+      "@type": "@id"
+    },
+    "hasStep": {
+      "@type": "@id"
+    },
+    "hasMeasurement": {
+      "@type": "@id"
+    },
+    "executedBy": {
+      "@type": "@id"
+    },
+    "usesFixture": {
+      "@type": "@id"
+    },
+    "consumes": {
+      "@type": "@id"
+    },
+    "produces": {
+      "@type": "@id"
+    },
+    "measures": {
+      "@type": "@id"
+    },
+    "hasUnit": {
+      "@type": "@id"
+    },
+    "value": {
+      "@id": "sdl:value",
+      "@type": "xsd:decimal"
+    },
+    "stepOrder": {
+      "@type": "xsd:integer"
+    },
+    "date": {
+      "@type": "xsd:date"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "sdl:R-PtAl2O3",
+      "@type": "Recipe",
+      "label": "Pt/Al2O3 담지 촉매 합성"
+    },
+    {
+      "@id": "sdl:mat-Al2O3",
+      "@type": "RawMaterial",
+      "label": "Al2O3 담체 분말"
+    },
+    {
+      "@id": "sdl:mat-PtSol",
+      "@type": "RawMaterial",
+      "label": "Pt 전구체 용액"
+    },
+    {
+      "@id": "sdl:scale-1",
+      "@type": "Scale",
+      "label": "저울 1호기",
+      "model": "AX001"
+    },
+    {
+      "@id": "sdl:dispenser-1",
+      "@type": "LiquidDispenser",
+      "label": "용액 분주기 1호기"
+    },
+    {
+      "@id": "sdl:mixer-1",
+      "@type": "Mixer",
+      "label": "믹서 1호기"
+    },
+    {
+      "@id": "sdl:oven-1",
+      "@type": "Oven",
+      "label": "건조 오븐 1호기"
+    },
+    {
+      "@id": "sdl:oven-2",
+      "@type": "Oven",
+      "label": "건조 오븐 2호기"
+    },
+    {
+      "@id": "sdl:furnace-1",
+      "@type": "Furnace",
+      "label": "소성로 1호기"
+    },
+    {
+      "@id": "sdl:bet-1",
+      "@type": "SurfaceAreaAnalyzer",
+      "label": "비표면적 분석기 1호기"
+    },
+    {
+      "@id": "sdl:crucible-1",
+      "@type": "Crucible",
+      "label": "도가니 1"
+    },
+    {
+      "@id": "sdl:crucible-2",
+      "@type": "Crucible",
+      "label": "도가니 2"
+    },
+    {
+      "@id": "sdl:vial-01",
+      "@type": "Vial",
+      "label": "바이알 01"
+    },
+    {
+      "@id": "sdl:EXP-01",
+      "@type": "Experiment",
+      "label": "EXP-01",
+      "date": "2026-11-02",
+      "hasRecipe": "sdl:R-PtAl2O3",
+      "hasStep": [
+        {
+          "@id": "sdl:EXP-01-S1",
+          "@type": "Weighing",
+          "stepOrder": 1,
+          "executedBy": "sdl:scale-1",
+          "usesFixture": "sdl:vial-01",
+          "consumes": [
+            "sdl:mat-Al2O3"
+          ],
+          "amount": {
+            "value": 1.0,
+            "hasUnit": "unit:GM"
+          },
+          "produces": {
+            "@id": "sdl:EXP-01-support",
+            "@type": "Intermediate",
+            "label": "계량된 담체"
+          }
+        },
+        {
+          "@id": "sdl:EXP-01-S2",
+          "@type": "Dispensing",
+          "stepOrder": 2,
+          "executedBy": "sdl:dispenser-1",
+          "usesFixture": "sdl:vial-01",
+          "consumes": [
+            "sdl:mat-PtSol"
+          ],
+          "amount": {
+            "value": 0.5,
+            "hasUnit": "unit:MilliL"
+          },
+          "produces": {
+            "@id": "sdl:EXP-01-solution",
+            "@type": "Intermediate",
+            "label": "분주된 전구체 용액"
+          }
+        },
+        {
+          "@id": "sdl:EXP-01-S3",
+          "@type": "Mixing",
+          "stepOrder": 3,
+          "executedBy": "sdl:mixer-1",
+          "usesFixture": "sdl:vial-01",
+          "consumes": [
+            "sdl:EXP-01-support",
+            "sdl:EXP-01-solution"
+          ],
+          "duration": {
+            "value": 30,
+            "hasUnit": "unit:MIN"
+          },
+          "produces": {
+            "@id": "sdl:EXP-01-slurry",
+            "@type": "Intermediate",
+            "label": "혼합 슬러리"
+          }
+        },
+        {
+          "@id": "sdl:EXP-01-S4",
+          "@type": "Drying",
+          "stepOrder": 4,
+          "executedBy": "sdl:oven-1",
+          "usesFixture": "sdl:vial-01",
+          "consumes": [
+            "sdl:EXP-01-slurry"
+          ],
+          "temperature": {
+            "value": 60,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 12,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-01-dried",
+            "@type": "Intermediate",
+            "label": "건조 분말"
+          }
+        },
+        {
+          "@id": "sdl:EXP-01-S5",
+          "@type": "Calcination",
+          "stepOrder": 5,
+          "executedBy": "sdl:furnace-1",
+          "usesFixture": "sdl:crucible-1",
+          "consumes": [
+            "sdl:EXP-01-dried"
+          ],
+          "temperature": {
+            "value": 400,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 4,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-01-catalyst",
+            "@type": "Catalyst",
+            "label": "Pt/Al2O3 촉매"
+          }
+        }
+      ],
+      "hasMeasurement": [
+        {
+          "@id": "sdl:EXP-01-M1",
+          "@type": "Measurement",
+          "executedBy": "sdl:bet-1",
+          "measures": "sdl:EXP-01-catalyst",
+          "measuredProperty": "BET 비표면적",
+          "result": {
+            "value": 182,
+            "hasUnit": "unit:M2-PER-GM"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "sdl:vial-02",
+      "@type": "Vial",
+      "label": "바이알 02"
+    },
+    {
+      "@id": "sdl:EXP-02",
+      "@type": "Experiment",
+      "label": "EXP-02",
+      "date": "2026-11-03",
+      "hasRecipe": "sdl:R-PtAl2O3",
+      "hasStep": [
+        {
+          "@id": "sdl:EXP-02-S1",
+          "@type": "Weighing",
+          "stepOrder": 1,
+          "executedBy": "sdl:scale-1",
+          "usesFixture": "sdl:vial-02",
+          "consumes": [
+            "sdl:mat-Al2O3"
+          ],
+          "amount": {
+            "value": 1.0,
+            "hasUnit": "unit:GM"
+          },
+          "produces": {
+            "@id": "sdl:EXP-02-support",
+            "@type": "Intermediate",
+            "label": "계량된 담체"
+          }
+        },
+        {
+          "@id": "sdl:EXP-02-S2",
+          "@type": "Dispensing",
+          "stepOrder": 2,
+          "executedBy": "sdl:dispenser-1",
+          "usesFixture": "sdl:vial-02",
+          "consumes": [
+            "sdl:mat-PtSol"
+          ],
+          "amount": {
+            "value": 0.5,
+            "hasUnit": "unit:MilliL"
+          },
+          "produces": {
+            "@id": "sdl:EXP-02-solution",
+            "@type": "Intermediate",
+            "label": "분주된 전구체 용액"
+          }
+        },
+        {
+          "@id": "sdl:EXP-02-S3",
+          "@type": "Mixing",
+          "stepOrder": 3,
+          "executedBy": "sdl:mixer-1",
+          "usesFixture": "sdl:vial-02",
+          "consumes": [
+            "sdl:EXP-02-support",
+            "sdl:EXP-02-solution"
+          ],
+          "duration": {
+            "value": 30,
+            "hasUnit": "unit:MIN"
+          },
+          "produces": {
+            "@id": "sdl:EXP-02-slurry",
+            "@type": "Intermediate",
+            "label": "혼합 슬러리"
+          }
+        },
+        {
+          "@id": "sdl:EXP-02-S4",
+          "@type": "Drying",
+          "stepOrder": 4,
+          "executedBy": "sdl:oven-1",
+          "usesFixture": "sdl:vial-02",
+          "consumes": [
+            "sdl:EXP-02-slurry"
+          ],
+          "temperature": {
+            "value": 80,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 12,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-02-dried",
+            "@type": "Intermediate",
+            "label": "건조 분말"
+          }
+        },
+        {
+          "@id": "sdl:EXP-02-S5",
+          "@type": "Calcination",
+          "stepOrder": 5,
+          "executedBy": "sdl:furnace-1",
+          "usesFixture": "sdl:crucible-2",
+          "consumes": [
+            "sdl:EXP-02-dried"
+          ],
+          "temperature": {
+            "value": 400,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 4,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-02-catalyst",
+            "@type": "Catalyst",
+            "label": "Pt/Al2O3 촉매"
+          }
+        }
+      ],
+      "hasMeasurement": [
+        {
+          "@id": "sdl:EXP-02-M1",
+          "@type": "Measurement",
+          "executedBy": "sdl:bet-1",
+          "measures": "sdl:EXP-02-catalyst",
+          "measuredProperty": "BET 비표면적",
+          "result": {
+            "value": 176,
+            "hasUnit": "unit:M2-PER-GM"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "sdl:vial-03",
+      "@type": "Vial",
+      "label": "바이알 03"
+    },
+    {
+      "@id": "sdl:EXP-03",
+      "@type": "Experiment",
+      "label": "EXP-03",
+      "date": "2026-11-04",
+      "hasRecipe": "sdl:R-PtAl2O3",
+      "hasStep": [
+        {
+          "@id": "sdl:EXP-03-S1",
+          "@type": "Weighing",
+          "stepOrder": 1,
+          "executedBy": "sdl:scale-1",
+          "usesFixture": "sdl:vial-03",
+          "consumes": [
+            "sdl:mat-Al2O3"
+          ],
+          "amount": {
+            "value": 1.0,
+            "hasUnit": "unit:GM"
+          },
+          "produces": {
+            "@id": "sdl:EXP-03-support",
+            "@type": "Intermediate",
+            "label": "계량된 담체"
+          }
+        },
+        {
+          "@id": "sdl:EXP-03-S2",
+          "@type": "Dispensing",
+          "stepOrder": 2,
+          "executedBy": "sdl:dispenser-1",
+          "usesFixture": "sdl:vial-03",
+          "consumes": [
+            "sdl:mat-PtSol"
+          ],
+          "amount": {
+            "value": 0.5,
+            "hasUnit": "unit:MilliL"
+          },
+          "produces": {
+            "@id": "sdl:EXP-03-solution",
+            "@type": "Intermediate",
+            "label": "분주된 전구체 용액"
+          }
+        },
+        {
+          "@id": "sdl:EXP-03-S3",
+          "@type": "Mixing",
+          "stepOrder": 3,
+          "executedBy": "sdl:mixer-1",
+          "usesFixture": "sdl:vial-03",
+          "consumes": [
+            "sdl:EXP-03-support",
+            "sdl:EXP-03-solution"
+          ],
+          "duration": {
+            "value": 30,
+            "hasUnit": "unit:MIN"
+          },
+          "produces": {
+            "@id": "sdl:EXP-03-slurry",
+            "@type": "Intermediate",
+            "label": "혼합 슬러리"
+          }
+        },
+        {
+          "@id": "sdl:EXP-03-S4",
+          "@type": "Drying",
+          "stepOrder": 4,
+          "executedBy": "sdl:oven-2",
+          "usesFixture": "sdl:vial-03",
+          "consumes": [
+            "sdl:EXP-03-slurry"
+          ],
+          "temperature": {
+            "value": 100,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 12,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-03-dried",
+            "@type": "Intermediate",
+            "label": "건조 분말"
+          }
+        },
+        {
+          "@id": "sdl:EXP-03-S5",
+          "@type": "Calcination",
+          "stepOrder": 5,
+          "executedBy": "sdl:furnace-1",
+          "usesFixture": "sdl:crucible-1",
+          "consumes": [
+            "sdl:EXP-03-dried"
+          ],
+          "temperature": {
+            "value": 500,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 4,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-03-catalyst",
+            "@type": "Catalyst",
+            "label": "Pt/Al2O3 촉매"
+          }
+        }
+      ],
+      "hasMeasurement": [
+        {
+          "@id": "sdl:EXP-03-M1",
+          "@type": "Measurement",
+          "executedBy": "sdl:bet-1",
+          "measures": "sdl:EXP-03-catalyst",
+          "measuredProperty": "BET 비표면적",
+          "result": {
+            "value": 151,
+            "hasUnit": "unit:M2-PER-GM"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "sdl:vial-04",
+      "@type": "Vial",
+      "label": "바이알 04"
+    },
+    {
+      "@id": "sdl:EXP-04",
+      "@type": "Experiment",
+      "label": "EXP-04",
+      "date": "2026-11-05",
+      "hasRecipe": "sdl:R-PtAl2O3",
+      "hasStep": [
+        {
+          "@id": "sdl:EXP-04-S1",
+          "@type": "Weighing",
+          "stepOrder": 1,
+          "executedBy": "sdl:scale-1",
+          "usesFixture": "sdl:vial-04",
+          "consumes": [
+            "sdl:mat-Al2O3"
+          ],
+          "amount": {
+            "value": 1.0,
+            "hasUnit": "unit:GM"
+          },
+          "produces": {
+            "@id": "sdl:EXP-04-support",
+            "@type": "Intermediate",
+            "label": "계량된 담체"
+          }
+        },
+        {
+          "@id": "sdl:EXP-04-S2",
+          "@type": "Dispensing",
+          "stepOrder": 2,
+          "executedBy": "sdl:dispenser-1",
+          "usesFixture": "sdl:vial-04",
+          "consumes": [
+            "sdl:mat-PtSol"
+          ],
+          "amount": {
+            "value": 0.5,
+            "hasUnit": "unit:MilliL"
+          },
+          "produces": {
+            "@id": "sdl:EXP-04-solution",
+            "@type": "Intermediate",
+            "label": "분주된 전구체 용액"
+          }
+        },
+        {
+          "@id": "sdl:EXP-04-S3",
+          "@type": "Mixing",
+          "stepOrder": 3,
+          "executedBy": "sdl:mixer-1",
+          "usesFixture": "sdl:vial-04",
+          "consumes": [
+            "sdl:EXP-04-support",
+            "sdl:EXP-04-solution"
+          ],
+          "duration": {
+            "value": 30,
+            "hasUnit": "unit:MIN"
+          },
+          "produces": {
+            "@id": "sdl:EXP-04-slurry",
+            "@type": "Intermediate",
+            "label": "혼합 슬러리"
+          }
+        },
+        {
+          "@id": "sdl:EXP-04-S4",
+          "@type": "Drying",
+          "stepOrder": 4,
+          "executedBy": "sdl:oven-2",
+          "usesFixture": "sdl:vial-04",
+          "consumes": [
+            "sdl:EXP-04-slurry"
+          ],
+          "temperature": {
+            "value": 120,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 12,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-04-dried",
+            "@type": "Intermediate",
+            "label": "건조 분말"
+          }
+        },
+        {
+          "@id": "sdl:EXP-04-S5",
+          "@type": "Calcination",
+          "stepOrder": 5,
+          "executedBy": "sdl:furnace-1",
+          "usesFixture": "sdl:crucible-2",
+          "consumes": [
+            "sdl:EXP-04-dried"
+          ],
+          "temperature": {
+            "value": 500,
+            "hasUnit": "unit:DEG_C"
+          },
+          "duration": {
+            "value": 4,
+            "hasUnit": "unit:HR"
+          },
+          "produces": {
+            "@id": "sdl:EXP-04-catalyst",
+            "@type": "Catalyst",
+            "label": "Pt/Al2O3 촉매"
+          }
+        }
+      ],
+      "hasMeasurement": [
+        {
+          "@id": "sdl:EXP-04-M1",
+          "@type": "Measurement",
+          "executedBy": "sdl:bet-1",
+          "measures": "sdl:EXP-04-catalyst",
+          "measuredProperty": "BET 비표면적",
+          "result": {
+            "value": 139,
+            "hasUnit": "unit:M2-PER-GM"
+          }
+        }
+      ]
+    }
+  ]
+}
